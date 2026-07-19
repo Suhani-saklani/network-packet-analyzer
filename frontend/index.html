@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetScope — Network Packet Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="hero">
+      <p class="brand">NetScope</p>
+      <h1>Capture and analyze network packets in real time.</h1>
+      <p class="lede">Inspect source and destination IPs, protocols, and payload data from live traffic or a safe demo stream.</p>
+    </header>
+
+    <aside class="warning" role="note" aria-label="Ethical use warning">
+      <p class="warning-title">Educational use only</p>
+      <p class="warning-text">
+        Use this tool only on networks you own or have explicit permission to monitor.
+        Unauthorized packet sniffing may violate privacy laws and network policies.
+      </p>
+      <label class="consent">
+        <input type="checkbox" id="consent" />
+        <span>I confirm I am authorized to capture traffic on this network.</span>
+      </label>
+    </aside>
+
+    <main class="workspace">
+      <section class="panel control-panel" aria-label="Capture controls">
+        <div class="status-row">
+          <span class="label">Status</span>
+          <span class="badge" id="status-badge" data-state="idle">Idle</span>
+        </div>
+
+        <dl class="metrics">
+          <div>
+            <dt>Packets</dt>
+            <dd id="packet-count">0</dd>
+          </div>
+          <div>
+            <dt>Mode</dt>
+            <dd id="capture-mode">—</dd>
+          </div>
+          <div>
+            <dt>Session</dt>
+            <dd id="session-time">—</dd>
+          </div>
+        </dl>
+
+        <div class="options">
+          <label class="field">
+            <span>BPF filter (optional)</span>
+            <input type="text" id="filter-input" placeholder="e.g. tcp port 80" autocomplete="off" />
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="demo-mode" />
+            <span>Use demo mode (simulated packets)</span>
+          </label>
+        </div>
+
+        <p class="status-msg" id="status-msg" role="status" aria-live="polite"></p>
+
+        <div class="actions">
+          <button type="button" class="primary" id="start-btn" disabled>Start capture</button>
+          <button type="button" class="danger" id="stop-btn" disabled>Stop capture</button>
+        </div>
+      </section>
+
+      <section class="panel table-panel" aria-label="Captured packets">
+        <div class="table-header">
+          <label class="label">Captured packets</label>
+          <div class="table-tools">
+            <button type="button" class="ghost" id="refresh-btn">Refresh</button>
+            <button type="button" class="ghost" id="export-btn">Export JSON</button>
+            <button type="button" class="ghost danger-text" id="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="packet-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Protocol</th>
+                <th>Payload</th>
+              </tr>
+            </thead>
+            <tbody id="packet-body">
+              <tr class="empty-row">
+                <td colspan="6">No packets captured yet. Start capture to begin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel detail-panel" aria-label="Packet details" hidden>
+        <div class="detail-header">
+          <h2 class="label">Packet details</h2>
+          <button type="button" class="ghost" id="close-detail-btn">Close</button>
+        </div>
+        <dl class="detail-grid" id="detail-grid"></dl>
+        <div class="payload-block">
+          <p class="label">Payload (hex)</p>
+          <pre id="detail-hex" class="mono"></pre>
+        </div>
+        <div class="payload-block">
+          <p class="label">Payload (text)</p>
+          <pre id="detail-text" class="mono"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Prodigy InfoTech · Task-05</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
